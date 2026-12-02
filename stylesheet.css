@@ -1,0 +1,321 @@
+/* Visual language adapted from Tairan He's academic homepage. */
+:root {
+  --link: #1772d0;
+  --link-hover: #f09228;
+  --text: #202124;
+  --muted: #5f6368;
+  --rule: rgba(0, 0, 0, 0.18);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: #fff;
+  font-family: 'Titillium Web', Verdana, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.42;
+}
+
+body, td, th, tr, p, a, strong {
+  font-family: 'Titillium Web', Verdana, Helvetica, sans-serif;
+  font-size: 16px;
+}
+
+a { color: var(--link); text-decoration: none; transition: color 150ms ease; }
+a:focus, a:hover { color: var(--link-hover); }
+strong { font-weight: 600; }
+h2 { margin: 0; font-size: 22px; font-weight: 600; }
+p { margin: 0 0 13px; }
+
+.education-heading-cell {
+  padding-bottom: 8px !important;
+}
+
+#educationList tr:first-child td {
+  padding-top: 8px !important;
+}
+
+.name {
+  margin: 0 0 18px;
+  padding: 0;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.15;
+  text-align: left !important;
+}
+
+.profile-photo {
+  display: block;
+  width: 100% !important;
+  max-width: 245px !important;
+  aspect-ratio: 3 / 4;
+  margin: 0 auto 16px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 15px !important;
+}
+
+.profile-links { margin: 0; line-height: 1.7; text-align: center; }
+.email-line { margin-top: 16px; }
+
+hr {
+  height: 1px;
+  margin: 12px 20px 0;
+  border: 0;
+  background-image: linear-gradient(to right, transparent, var(--rule), transparent);
+}
+
+.papertitle { font-size: 17px; font-weight: 600; line-height: 1.28; }
+.one, .two { width: 100%; height: auto; position: relative; }
+.two { position: absolute; transition: opacity 0.2s ease-in-out; }
+
+#educationList img,
+#internshipList img,
+#publicationsList img,
+#projectsList img {
+  display: block;
+  width: 90% !important;
+  max-width: 290px;
+  max-height: 190px;
+  margin: 0 auto !important;
+  border-radius: 15px;
+  object-fit: contain;
+}
+
+#publicationsList img, #projectsList img { width: 94% !important; object-fit: cover; }
+
+#publicationsList video,
+#projectsList video {
+  display: block;
+  width: 94%;
+  max-width: 290px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 15px;
+}
+
+#educationList td:first-child,
+#internshipList td:first-child,
+#publicationsList td:first-child,
+#projectsList td:first-child {
+  width: 40% !important;
+  padding: 15px !important;
+  text-align: center;
+}
+
+#educationList td:last-child,
+#internshipList td:last-child,
+#publicationsList td:last-child,
+#projectsList td:last-child {
+  width: 60% !important;
+  padding: 15px !important;
+  vertical-align: top !important;
+}
+
+#educationList td:first-child,
+#educationList td:last-child {
+  vertical-align: middle !important;
+}
+
+/* Slightly tighter entry spacing without narrowing the text or media columns. */
+#internshipList td:is(:first-child, :last-child),
+#publicationsList td:is(:first-child, :last-child),
+#projectsList td:is(:first-child, :last-child) {
+  padding-top: 11px !important;
+  padding-bottom: 11px !important;
+}
+#publicationsList td > p:last-child,
+#projectsList td > p:last-child { margin-bottom: 4px; }
+
+#internshipList tr:first-child img {
+  width: 62% !important;
+  max-width: 200px;
+}
+
+#internshipList tr:nth-child(2) .one {
+  display: flex;
+  height: 130px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#internshipList tr:nth-child(2) img {
+  flex: 0 0 auto;
+  width: 74% !important;
+  max-width: none;
+  max-height: none;
+  margin: 0 !important;
+}
+
+#internshipList tr:nth-child(4) img {
+  width: 72% !important;
+  max-width: 235px;
+}
+
+#internshipList td:last-child p {
+  margin-top: 9px;
+  margin-bottom: 0;
+}
+
+#educationList tr, #internshipList tr, #publicationsList tr, #projectsList tr {
+  transition: background-color 160ms ease;
+}
+
+#educationList tr:hover, #internshipList tr:hover,
+#publicationsList tr:hover, #projectsList tr:hover { background: #fafafa; }
+
+#newsList { margin: 0; padding-left: 25px; }
+#newsList li {
+  max-height: 90px;
+  margin-bottom: 6px;
+  overflow: hidden;
+  opacity: 1;
+  transition: max-height 0.25s ease, opacity 0.25s ease, margin 0.25s ease;
+}
+#newsList li p { margin: 0; }
+.news-date {
+  display: inline-block;
+  min-width: 76px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden { display: none; }
+#newsList li.hidden { display: list-item; max-height: 0; margin: 0; opacity: 0; }
+.expand-link { display: inline-block; margin: 8px 0 4px; font-size: 15px; }
+
+.visitor-map {
+  display: flex;
+  min-height: 120px;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+.visitor-map img,
+.visitor-map canvas { max-width: 100%; height: auto; }
+
+#awardsList, #leadershipList { margin: 0; padding-left: 24px; }
+#awardsList li, #leadershipList li { margin-bottom: 7px; }
+
+@media (max-width: 720px) {
+  body, td, th, tr, p, a, strong { font-size: 15px; }
+  .name { margin-top: 8px; font-size: 34px; text-align: center !important; }
+
+  .education-heading-cell { padding-bottom: 4px !important; }
+
+  #educationList, #educationList > tbody,
+  #internshipList, #internshipList > tbody,
+  #publicationsList, #publicationsList > tbody,
+  #projectsList, #projectsList > tbody {
+    display: block;
+    width: 100% !important;
+  }
+
+  .profile-row, .profile-row > td,
+  #educationList tr, #educationList td,
+  #internshipList tr, #internshipList td,
+  #publicationsList tr, #publicationsList td,
+  #projectsList tr, #projectsList td { display: block; width: 100% !important; }
+
+  #educationList td,
+  #internshipList td,
+  #publicationsList td,
+  #projectsList td {
+    min-width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #educationList tr.hidden,
+  #internshipList tr.hidden,
+  #publicationsList tr.hidden,
+  #projectsList tr.hidden { display: none; }
+
+  .profile-row > td { padding: 12px 20px !important; }
+  .profile-row > td:last-child { text-align: left !important; }
+  .profile-photo { max-width: 220px !important; }
+
+  #educationList td:first-child, #internshipList td:first-child,
+  #publicationsList td:first-child, #projectsList td:first-child { padding: 14px 20px 4px !important; }
+
+  #educationList td:last-child, #internshipList td:last-child,
+  #publicationsList td:last-child, #projectsList td:last-child { padding: 8px 20px 22px !important; }
+
+  #educationList img, #internshipList img,
+  #publicationsList img, #projectsList img { width: min(100%, 360px) !important; max-height: 230px; }
+  #publicationsList video, #projectsList video { width: 100%; max-width: 360px; }
+  #internshipList tr:first-child img { width: 62% !important; }
+  #internshipList tr:nth-child(2) .one { height: 130px; }
+  #internshipList tr:nth-child(2) img { width: 74% !important; margin: 0 !important; }
+  #internshipList tr:nth-child(4) img { width: 72% !important; }
+  hr { margin-top: 4px; }
+  #internshipList td:first-child,
+  #publicationsList td:first-child,
+  #projectsList td:first-child { padding-top: 10px !important; }
+  #internshipList td:last-child,
+  #publicationsList td:last-child,
+  #projectsList td:last-child { padding-bottom: 16px !important; }
+}
+
+/* Original education layout with balanced logo scale and tighter rows. */
+#educationList .one {
+  height: 110px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+#educationList td:first-child,
+#educationList td:last-child {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+#educationList img[src='images/BUCT.png'] {
+  width: 82% !important;
+  max-width: 250px;
+  max-height: 125px;
+}
+@media (max-width: 720px) {
+  #educationList img[src='images/BUCT.png'] { width: 72% !important; max-width: 225px; }
+  #educationList tr + tr td:first-child { padding-top: 12px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
+
+.publications-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.publication-filters {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.publication-filters button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--link);
+  font: inherit;
+  cursor: pointer;
+}
+
+.publication-filters button[aria-pressed="true"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.publication-filters button:hover {
+  color: var(--link-hover);
+}
